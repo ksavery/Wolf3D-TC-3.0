@@ -1041,7 +1041,7 @@ class ClassicStatusBar : WidgetStatusBar
 
 	override bool DrawPaused(int player)
 	{
-		TextureID pause = GameExtension.GetMenuTexture("W_PAUSE"); // gameinfo.PauseSign is not exposed to ZScript; extensions can supply their own
+		TextureID pause = TexMan.CheckForTexture("W_PAUSE"); // gameinfo.PauseSign is not exposed to ZScript
 		Vector2 size = TexMan.GetScaledSize(pause);
 
 		double x = Screen.GetWidth() / 2;
