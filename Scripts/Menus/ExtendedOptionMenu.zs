@@ -50,9 +50,8 @@ class ExtendedOptionMenu : GenericOptionMenu
 			title = GameExtension.GetMenuTexture(titlestring.Mid(1), TexMan.Type_Any);
 
 			if (!title.IsValid()) { titlestring = titlestring.left(9); }
-
-			bkg = GameExtension.GetMenuTexture("MENUBLUE", TexMan.Type_Any);
 		}
+		bkg = GameExtension.GetMenuBackdrop();
 
 		if (!title.IsValid()) { title = GameExtension.GetMenuTexture(titlestring.Mid(1), TexMan.Type_Any); }
 		generictitle = GameExtension.GetMenuTexture((Game.IsSoD() ? "M_SCUSTO" : "M_CUSTOM"), TexMan.Type_Any);

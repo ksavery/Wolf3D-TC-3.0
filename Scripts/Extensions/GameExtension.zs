@@ -128,7 +128,9 @@ class GameExtension
 	// Font colour for disabled menu items; -1 for the TC's
 	virtual ui int DisabledColor(String game) { return -1; }
 
-	// The game's own version of a menu graphic; an invalid TextureID for the TC's
+	// The game's own version of a menu graphic; an invalid TextureID for the TC's. Besides
+	// the TC's own names, "M_BACKDROP" is a picture drawn behind the Wolf3D-style menus
+	// (the TC has none: they show the fade colour; Spear's use MENUBLUE)
 	virtual TextureID MenuTexture(String game, String name, int usetype)
 	{
 		TextureID none;
@@ -279,6 +281,12 @@ class GameExtension
 		}
 
 		return TexMan.CheckForTexture(name, usetype);
+	}
+
+	// The picture behind the menus: MENUBLUE in Spear mode, else an extension's M_BACKDROP
+	static ui TextureID GetMenuBackdrop()
+	{
+		return GetMenuTexture(Game.IsSoD() ? "MENUBLUE" : "M_BACKDROP", TexMan.Type_Any);
 	}
 
 	static ui bool Backdrop(int x, int y, int w, int h)
