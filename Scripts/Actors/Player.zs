@@ -672,7 +672,7 @@ class WolfPlayer : PlayerPawn
 						if (player.weapons.LocateWeapon(type))
 						{
 							readonly<Weapon> def = GetDefaultByType (type);
-							if (giveall == ALL_YESYES || !def.bCheatNotWeapon)
+							if ((giveall == ALL_YESYES || !def.bCheatNotWeapon) && GameExtension.AllowCheatWeapon(type))
 							{
 								GiveInventory(type, 1, true);
 							}

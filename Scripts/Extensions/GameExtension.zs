@@ -99,6 +99,10 @@ class GameExtension
 
 	// Actors and rules --------------------------------------------------------
 
+	// Whether the 'give all' / 'give weapons' cheats hand out this weapon: a mod with
+	// several games, or its own weapons beside the stock ones, keeps each game to its own
+	virtual play bool CheatWeapon(String game, Class<Weapon> cls) { return true; }
+
 	// Hit points, score and speed of a stock enemy, as it spawns
 	virtual play void SetupEnemy(String game, ClassicBase mo) {}
 
@@ -287,6 +291,15 @@ class GameExtension
 	static ui TextureID GetMenuBackdrop()
 	{
 		return GetMenuTexture(Game.IsSoD() ? "MENUBLUE" : "M_BACKDROP", TexMan.Type_Any);
+	}
+
+	static play bool AllowCheatWeapon(Class<Weapon> cls)
+	{
+		GameExtension ex;
+		String game;
+		[ex, game] = Current();
+
+		return !ex || ex.CheatWeapon(game, cls);
 	}
 
 	static ui bool Backdrop(int x, int y, int w, int h)
