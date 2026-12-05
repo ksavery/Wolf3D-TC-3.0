@@ -61,7 +61,7 @@ class ExtendedListMenu : ListMenu
 		lookupBase = MenuName;
 
 		controls = GameExtension.GetMenuTexture((Game.IsSoD() ? "M_SCNTRL" : "M_CNTRLS"), TexMan.Type_Any);
-		bkg = GameExtension.GetMenuTexture("MENUBLUE", TexMan.Type_Any);
+		bkg = GameExtension.GetMenuBackdrop();
 
 		if (gamestate != GS_FINALE) { GameHandler.ChangeMusic("WONDERIN"); }
 
@@ -101,9 +101,9 @@ class ExtendedListMenu : ListMenu
 		if (!fadecolor) { fadecolor = Game.GetFadeColor(self); }
 		screen.Dim(fadecolor, 1.0 * initialalpha, 0, 0, screen.GetWidth(), screen.GetHeight());
 		mDesc.mSelector = GameExtension.GetMenuTexture((Game.IsSoD() ? "M_SSEL1" : "M_SEL1"), TexMan.Type_Any);
+		if (bkg) { if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.DrawTexture(bkg, true, 0, 0, DTA_Fullscreen, 1); } }
 		if (Game.IsSoD())
 		{
-			if (bkg) { if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.DrawTexture(bkg, true, 0, 0, DTA_Fullscreen, 1); } }
 			mDesc.mSelectOfsY = 1;
 		}
 		else
@@ -1016,7 +1016,7 @@ class ExtendedLoadMenu : LoadMenu
 		SetYOffsets(yoffset);
 
 		controls = GameExtension.GetMenuTexture((Game.IsSoD() ? "M_SCNTRL" : "M_CNTRLS"), TexMan.Type_Any);
-		bkg = GameExtension.GetMenuTexture("MENUBLUE", TexMan.Type_Any);
+		bkg = GameExtension.GetMenuBackdrop();
 
 		fadetime = 12;
 		fadetarget = gametic;
@@ -1048,7 +1048,7 @@ class ExtendedLoadMenu : LoadMenu
 		}
 
 		screen.Dim(fadecolor, 1.0 * initialalpha, 0, 0, screen.GetWidth(), screen.GetHeight());
-		if (Game.IsSoD() && bkg) { if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.DrawTexture(bkg, true, 0, 0, DTA_Fullscreen, 1); } }
+		if (bkg) { if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.DrawTexture(bkg, true, 0, 0, DTA_Fullscreen, 1); } }
 
 		int y = Screen.GetHeight() / 2 - 100 * CleanYfac;
 		SetYOffsets(y / CleanYfac + yOffset);
@@ -1139,7 +1139,7 @@ class ExtendedSaveMenu : SaveMenu
 		SetYOffsets(yoffset);
 
 		controls = GameExtension.GetMenuTexture((Game.IsSoD() ? "M_SCNTRL" : "M_CNTRLS"), TexMan.Type_Any);
-		bkg = GameExtension.GetMenuTexture("MENUBLUE", TexMan.Type_Any);
+		bkg = GameExtension.GetMenuBackdrop();
 
 		fadetime = 12;
 		fadetarget = gametic;
@@ -1171,7 +1171,7 @@ class ExtendedSaveMenu : SaveMenu
 		}
 
 		screen.Dim(fadecolor, 1.0, 0, 0, screen.GetWidth(), screen.GetHeight());
-		if (Game.IsSoD() && bkg) { if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.DrawTexture(bkg, true, 0, 0, DTA_Fullscreen, 1); } }
+		if (bkg) { if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.DrawTexture(bkg, true, 0, 0, DTA_Fullscreen, 1); } }
 
 		int y = Screen.GetHeight() / 2 - 100 * CleanYfac;
 		SetYOffsets(y / CleanYfac + yOffset);
