@@ -1236,6 +1236,19 @@ class Notice : WolfMenu
 		else { Menu.SetMenu("LoadScreen"); }
 	}
 
+	// Escape skips ahead, as the timer does, instead of closing the notice: closing it left
+	// no game picked, so the title map started stock Wolf3D in place of a mod's game picker
+	override bool MenuEvent(int mkey, bool fromcontroller)
+	{
+		if (mkey == MKEY_Back)
+		{
+			delay = 0;
+			finished = true;
+			return true;
+		}
+		return Super.MenuEvent(mkey, fromcontroller);
+	}
+
 	virtual void DoTick()
 	{
 		if (tic == 0 && initial && initial.GetInt() == 0)
