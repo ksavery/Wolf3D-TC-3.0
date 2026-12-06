@@ -572,7 +572,12 @@ class ClassicStats : DoomStatusScreen
 
 	void WritePercent(int x, int y, int n, int d)
 	{
-		if (n <= 0 || d <= 0)
+		// nothing of the kind in the level: all of it found (no 100% bonus, as there is none to earn)
+		if (d <= 0)
+		{
+			Write(x, y, "100", right);
+		}
+		else if (n <= 0)
 		{
 			Write(x, y, "0", right);
 		}
